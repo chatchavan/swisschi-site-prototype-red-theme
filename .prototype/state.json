@@ -1,0 +1,8 @@
+{
+  "h1": "Swiss-flag red theme",
+  "lines": [
+    "- Extends “Base”, but colored red as in Swiss flag",
+    "- Add as many Swiss flag emojis as possible when the context allows"
+  ],
+  "comments": {}
+}
