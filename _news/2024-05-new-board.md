@@ -11,13 +11,13 @@ Prof. Dr. Thiemo Wambsganss was elected by the board as the new Swiss ACM SIGCHI
 
 Florian Mathis, University of St. Gallen, [florian.mathis@unisg.ch](mailto:florian.mathis@unisg.ch)
 
-Chat Wacharamanotha, University of Zurich, [chat@ifi.uzh.ch](mailto:chat@ifi.uzh.ch)
+Chat Wacharamanotham, University of Zurich, [chat@ifi.uzh.ch](mailto:chat@ifi.uzh.ch)
 
 Mauro Cherubini, University of Lausanne, [mauro.cherubini@unil.ch](mailto:mauro.cherubini@unil.ch)
 
 Simon Ruffieux, University of Applied Sciences of Western Switzerland, [simon.ruffieux@unifr.ch](mailto:simon.ruffieux@unifr.ch)
 
-Verena Zimmerman, ETHZ, [verena.zimmermann@gess.ethz.ch](mailto:verena.zimmermann@gess.ethz.ch)
+Verena Zimmermann, ETHZ, [verena.zimmermann@gess.ethz.ch](mailto:verena.zimmermann@gess.ethz.ch)
 
 April Wang, ETHZ, [april.wang@inf.ethz.ch](mailto:april.wang@inf.ethz.ch)
 

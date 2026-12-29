@@ -23,7 +23,7 @@ SIGCHI Chapters are collections of people that are associated with SIGCHI who sh
 - **April Wang**, Chair  
   {% include flag.html %} ETHZ  
   <april.wang@inf.ethz.ch>
-- **Verena Zimmerman**  
+- **Verena Zimmermann**  
   {% include flag.html %} ETHZ  
   <verena.zimmermann@gess.ethz.ch>
 - **Mauro Cherubini**  
@@ -35,7 +35,7 @@ SIGCHI Chapters are collections of people that are associated with SIGCHI who sh
 - **Florian Mathis**  
   {% include flag.html %} University of Applied Sciences of the Grisons & HSG  
   <florian.mathis@fhgr.ch>
-- **Chat Wacharamanotha**  
+- **Chat Wacharamanotham**  
   {% include flag.html %} University of Zurich  
   <chat@ifi.uzh.ch>
 - **Simon Ruffieux**  
