@@ -1,0 +1,38 @@
+---
+layout: default
+---
+{%- assign today = site.time | date: '%Y-%m-%d' -%}
+{%- assign events = site.events | sort: 'day' -%}
+{%- assign has_upcoming = false -%}
+<h1>{{ page.title | escape }}</h1>
+<p class="lede">Do you have news or an event for the Swiss HCI community? <a href="https://github.com/{{ site.repository }}/issues/new?template=news-or-event.yml">Submit it with our form on GitHub</a>.</p>
+<section class="split" aria-labelledby="upcoming">
+<h2 class="margin" id="upcoming">Upcoming events</h2>
+<div id="upcoming-list">
+{% for e in events %}{% if e.day >= today %}{% assign has_upcoming = true %}{% include event.html event=e %}{% endif %}{% endfor %}
+<p class="empty"{% if has_upcoming %} hidden{% endif %}>No event is scheduled at the moment. New dates are announced here and on the <a href="{{ '/mailinglists/' | relative_url }}">mailing list</a>.</p>
+</div>
+</section>
+{% assign events = events | reverse %}
+<section class="split" aria-labelledby="past">
+<h2 class="margin" id="past">Past events</h2>
+<div id="past-list">
+{% for e in events %}{% if e.day < today %}{% include event.html event=e past=true %}{% endif %}{% endfor %}
+</div>
+</section>
+<h2 class="section-title">News</h2>
+{% assign years = site.news | group_by: 'year' | sort: 'name' | reverse %}
+{% for y in years %}
+<section class="split" aria-labelledby="y{{ y.name }}">
+<h3 class="margin year" id="y{{ y.name }}">{{ y.name }}</h3>
+<ul class="stories">
+{%- assign stories = y.items | sort: 'relative_path' | reverse %}
+{%- for n in stories %}
+<li>
+<h4><a href="{{ n.url | relative_url }}">{{ n.title | escape }}</a></h4>
+<p>{{ n.content | replace: '</p>', ' ' | strip_html | normalize_whitespace | truncatewords: 30 }}</p>
+</li>
+{%- endfor %}
+</ul>
+</section>
+{% endfor %}

@@ -1,0 +1,7 @@
+- { id: home, label: Home, url: / }
+- { id: chapter, label: Chapter, url: /chapter/ }
+- { id: groups, label: Groups, url: /groups/ }
+- { id: news, label: News & Events, url: /news/ }
+- { id: mailinglists, label: Mailing lists, url: /mailinglists/ }
+- { id: resources, label: Resources, url: /resources/ }
+- { id: privacy, label: Privacy, url: /privacy-policy/ }

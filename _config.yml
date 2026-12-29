@@ -1,0 +1,37 @@
+# ---- Settings to change when this site is copied -------------------------
+title: SwissCHI
+full_name: Swiss ACM SIGCHI Chapter
+description: The Portal to HCI Research in Switzerland
+
+repository: chatchavan/swisschi-site-prototype-red-theme   # GitHub owner/name; edit and issue links use it
+branch: main
+baseurl: /swisschi-site-prototype-red-theme                # path the site is served under
+
+official_site: https://swisschi.acm.org
+# Colors are in assets/css/colors.css; the Swiss flags are at the end of assets/css/site.css
+# --------------------------------------------------------------------------
+
+lang: en
+timezone: Europe/Zurich
+theme: null
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+collections:
+  groups:           # one file per research group, combined on the Groups page
+    output: false
+  events:           # one file per event, shown on News & Events
+    output: false
+  news:             # one file per news item, each with its own page
+    output: true
+    permalink: /news/:name/
+
+defaults:
+  - scope: { path: "", type: pages }
+    values: { layout: page }
+  - scope: { path: "", type: news }
+    values: { layout: news-item, menu: news }
+
+exclude: [README.md, docs, Gemfile, Gemfile.lock, vendor]

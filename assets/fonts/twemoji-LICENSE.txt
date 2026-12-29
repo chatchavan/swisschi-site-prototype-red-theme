@@ -1,0 +1,12 @@
+Swiss flag emoji font: twemoji-swiss-flag.woff2
+
+Visual design: Twemoji, Copyright 2020 Twitter, Inc and other contributors.
+Licensed under CC-BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Source of the artwork: https://github.com/twitter/twemoji
+
+Font: "Twemoji Country Flags" from the npm package country-flag-emoji-polyfill
+0.1.10 by TalkJS (https://github.com/talkjs/country-flag-emoji-polyfill), itself
+a subset of Twemoji Mozilla (https://github.com/mozilla/twemoji-colr).
+
+Change made here: reduced to the glyphs needed for the flag of Switzerland.
+

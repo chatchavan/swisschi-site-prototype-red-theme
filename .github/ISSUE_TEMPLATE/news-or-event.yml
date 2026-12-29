@@ -1,0 +1,78 @@
+name: 🇨🇭 News or event
+description: Submit news or an event to be announced on the SwissCHI website 🇨🇭
+title: "🇨🇭 [News/Event] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        🇨🇭 Thank you for sharing this with the Swiss HCI community. A board member will read your submission and may ask questions in the comments below it before it is published.
+
+        Everything you enter here is public.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 🇨🇭 What are you submitting?
+      options:
+        - 🇨🇭 An upcoming event
+        - 🇨🇭 News
+        - 🇨🇭 A report about a past event
+    validations:
+      required: true
+  - type: input
+    id: headline
+    attributes:
+      label: 🇨🇭 Title
+      description: The headline to show on the website.
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: 🇨🇭 Text
+      description: What is it about, who takes part, and who is it for? A few sentences are enough.
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: 🇨🇭 Date and time
+      description: For events only. Include the end time, and the time zone if it is online.
+      placeholder: Wednesday, 17 February 2027, 10:00–16:00
+    validations:
+      required: false
+  - type: input
+    id: location
+    attributes:
+      label: 🇨🇭 Location
+      description: For events only. Give the address, or say that it is online.
+    validations:
+      required: false
+  - type: input
+    id: link
+    attributes:
+      label: 🇨🇭 Link
+      description: The page with more information or registration.
+      placeholder: https://
+    validations:
+      required: false
+  - type: textarea
+    id: pictures
+    attributes:
+      label: 🇨🇭 Pictures
+      description: Drag pictures into this field. For each one, say in a few words what it shows, so that people who cannot see it know too.
+    validations:
+      required: false
+  - type: input
+    id: contact
+    attributes:
+      label: 🇨🇭 Contact person
+      description: Who should we ask if something is unclear? Leave this empty if it is you.
+    validations:
+      required: false
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: 🇨🇭 Permission to publish
+      options:
+        - label: 🇨🇭 SwissCHI may publish this text and these pictures on its website, and the people shown agree.
+          required: true

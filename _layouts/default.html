@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>🇨🇭 {% if page.url == '/' %}{{ site.title }} – {{ site.description }}{% else %}{{ page.title | escape }} – {{ site.title }}{% endif %}</title>
+<meta name="description" content="{{ site.full_name }}. {{ site.description }}.">
+<meta name="theme-color" content="#da291c">
+<link rel="icon" type="image/png" href="{{ '/assets/images/favicon.png' | relative_url }}">
+<link rel="preload" href="{{ '/assets/fonts/familjen-grotesk-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/colors.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+<script src="{{ '/assets/js/events.js' | relative_url }}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<aside class="notice" aria-label="About this prototype">
+<p class="wrap">Prototype for discussion. The official site is <a href="{{ site.official_site }}">swisschi.acm.org</a></p>
+</aside>
+<header class="masthead">
+<div class="wrap">
+<a class="wordmark" href="{{ '/' | relative_url }}">{{ site.title }} <span>{{ site.full_name }}</span></a>
+<nav aria-label="Main">
+<ul>
+{%- for item in site.data.menu %}
+<li><a href="{{ item.url | relative_url }}"{% if page.menu == item.id %} aria-current="{% if page.url == item.url %}page{% else %}true{% endif %}"{% endif %}>{{ item.label | escape }}</a></li>
+{%- endfor %}
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+{{ content }}
+</main>
+<footer class="foot">
+<div class="wrap garland" aria-hidden="true">{% for canton in (1..26) %}<span>🇨🇭</span>{% endfor %}</div>
+<div class="wrap">
+<p>{% include flag.html %} {{ site.full_name }}<br>{{ site.description }}</p>
+<p class="own"><a href="https://groups.google.com/g/swisschi">Mailing list</a><br>
+<a href="https://www.linkedin.com/company/swisschi/">SwissCHI on LinkedIn</a><br>
+<a href="https://github.com/{{ site.repository }}">This site on GitHub</a></p>
+<p>ACM on
+<a href="https://www.facebook.com/AssociationForComputingMachinery/">Facebook</a>,
+<a href="https://www.flickr.com/photos/theofficialacm">Flickr</a>,
+<a href="https://twitter.com/theofficialacm">Twitter</a>,
+<a href="https://www.instagram.com/theofficialacm/">Instagram</a>,
+<a href="https://www.youtube.com/user/TheOfficialACM">YouTube</a>,
+or by <a href="mailto:acmhelp@acm.org">email</a></p>
+</div>
+</footer>
+</body>
+</html>

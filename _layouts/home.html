@@ -1,0 +1,24 @@
+---
+layout: default
+---
+<h1 class="welcome">{{ page.title | escape }}</h1>
+{% assign today = site.time | date: '%Y-%m-%d' %}
+{% assign events = site.events | sort: 'day' %}
+{% assign next = nil %}
+{% for e in events %}{% if next == nil and e.day >= today %}{% assign next = e %}{% endif %}{% endfor %}
+{% if next %}
+<p class="next" data-day="{{ next.day }}"><span>Next event</span> <a href="{{ '/news/' | relative_url }}#upcoming">{{ next.title | escape }}</a> <span>{{ next.when | escape }}</span></p>
+{% endif %}
+<figure class="photo wide">
+<a href="{{ '/news/2026-04-chi-barcelona/' | relative_url }}"><img src="{{ '/assets/images/2026-chi-barcelona.jpg' | relative_url }}" width="1600" height="1200" alt="Large group of SwissCHI members gathered around big CHI letters in the conference hall"><span class="caption">ACM SwissCHI Meet-up in Barcelona during CHI’26</span></a>
+</figure>
+{{ content }}
+<section class="directory">
+<h2><a href="{{ '/groups/' | relative_url }}">HCI/UX Research Groups in Switzerland</a></h2>
+<ul>
+{%- assign institutions = site.groups | group_by: 'institution' | sort: 'name' %}
+{%- for i in institutions %}
+<li><a href="{{ '/groups/' | relative_url }}#{{ i.name | slugify }}">{{ i.name | escape }}</a></li>
+{%- endfor %}
+</ul>
+</section>

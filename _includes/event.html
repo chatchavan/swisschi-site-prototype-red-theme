@@ -1,0 +1,11 @@
+{%- assign e = include.event -%}
+<article class="event" data-day="{{ e.day }}">
+<h3>{{ e.title | escape }}</h3>
+{% if e.subtitle %}<p><strong>{{ e.subtitle | escape }}</strong></p>{% endif %}
+<dl>
+<dt>Date</dt><dd><time datetime="{{ e.day }}">{{ e.when | escape }}</time></dd>
+<dt>Location</dt><dd>{{ e.location | escape }}</dd>
+{% if e.register and include.past != true %}<dt class="upcoming-only">Register</dt><dd class="upcoming-only"><a href="{{ e.register }}">here</a></dd>{% endif %}
+</dl>
+{{ e.content }}
+</article>

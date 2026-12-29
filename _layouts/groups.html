@@ -1,0 +1,28 @@
+---
+layout: default
+---
+{%- assign repo_url = 'https://github.com/' | append: site.repository -%}
+<h1>{{ page.title | escape }}</h1>
+<div class="lede">
+{{ content }}
+</div>
+<h2 class="section-title">HCI/UX Research Groups in Switzerland</h2>
+{% assign institutions = site.groups | group_by: 'institution' | sort: 'name' %}
+{% for i in institutions %}
+<section class="split" aria-labelledby="{{ i.name | slugify }}">
+<h3 class="margin" id="{{ i.name | slugify }}">{{ i.name | escape }}</h3>
+{% for g in i.items %}
+<article class="group">
+<h4>{{ g.title | escape }}</h4>
+<a class="edit" href="{{ repo_url }}/edit/{{ site.branch }}/{{ g.relative_path }}">Edit this page<span class="hidden"> about {{ g.title | escape }}, {{ i.name | escape }}</span></a>
+<div class="about">
+{{ g.content }}
+</div>
+</article>
+{% endfor %}
+</section>
+{% endfor %}
+<section class="split">
+<h2 class="margin">Is your group missing?</h2>
+<p><a href="{{ repo_url }}/new/{{ site.branch }}/_groups?filename=your-group.md&amp;value=---%0Atitle%3A%20%22Name%20of%20your%20group%22%0Ainstitution%3A%20%22Name%20of%20your%20institution%22%0A---%0A%0AWhat%20the%20group%20works%20on%20%28names%20of%20people%20and%20others%29%0A%0A%3Chttps%3A%2F%2Fwww.example.org%2F%3E%0A">Add your group</a> on GitHub. The <a href="{{ repo_url }}/blob/{{ site.branch }}/docs/edit-your-group-page.md#-add-a-new-group">tutorial</a> explains each step.</p>
+</section>

@@ -1,0 +1,190 @@
+@font-face {
+  font-family: "Familjen Grotesk"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("../fonts/familjen-grotesk-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+D, U+20, U+A0, U+100-130, U+134-148, U+14A-151, U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1C4-1CC, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+259, U+2B9-2BA, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD;
+}
+@font-face {
+  font-family: "Familjen Grotesk"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("../fonts/familjen-grotesk-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1FA-1FB, U+22A-22D, U+2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: "Familjen Grotesk"; font-style: italic; font-weight: 400 700; font-display: swap;
+  src: url("../fonts/familjen-grotesk-latin-ext-wght-italic.woff2") format("woff2");
+  unicode-range: U+D, U+20, U+A0, U+100-130, U+134-148, U+14A-151, U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1C4-1CC, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+259, U+2B9-2BA, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD;
+}
+@font-face {
+  font-family: "Familjen Grotesk"; font-style: italic; font-weight: 400 700; font-display: swap;
+  src: url("../fonts/familjen-grotesk-latin-wght-italic.woff2") format("woff2");
+  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1FA-1FB, U+22A-22D, U+2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+
+/* Swiss flag emoji, 1 KB. Windows has no flag emojis and would show the letters CH. */
+@font-face {
+  font-family: "Swiss Flag"; font-display: swap;
+  src: url("../fonts/twemoji-swiss-flag.woff2") format("woff2");
+  unicode-range: U+1F1E8, U+1F1ED;
+}
+
+/* Layout: a margin column says where or when, the wide column says what. */
+:root { --margin: 16rem; --gap: 3rem; --measure: 42rem; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1.5rem; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 1.125rem/1.55 "Swiss Flag", "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+  overflow-wrap: break-word;
+}
+.wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+[hidden] { display: none !important; }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover { color: var(--accent-strong); text-decoration-thickness: 2px; }
+a:focus-visible, main:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+main:focus { outline: none; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: -999rem; background: var(--paper); padding: .5rem 1rem; z-index: 1; }
+.skip:focus { left: 1rem; top: .25rem; }
+
+/* Banner, header, footer */
+.notice { background: var(--notice-paper); color: var(--notice-ink); font-size: .9375rem; }
+.notice p { margin: 0 auto; padding-block: .4rem; }
+.masthead { padding: 1.75rem 0 1rem; background: var(--field); color: var(--on-field); }
+.masthead a:focus-visible, .foot a:focus-visible { outline-color: var(--on-field); }
+.masthead .wrap { display: flex; flex-wrap: wrap; gap: 1rem 3rem; justify-content: space-between; align-items: baseline; }
+.wordmark { color: var(--on-field); text-decoration: none; font-weight: 700; font-size: 1.375rem; line-height: 1.25; letter-spacing: -.01em; }
+.wordmark span { display: block; font-weight: 400; font-size: 1rem; letter-spacing: 0; }
+.wordmark:hover { color: var(--on-field); text-decoration: underline; }
+nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .375rem; margin: 0 -.5rem; padding: 0; }
+nav a { display: block; padding: .35rem .5rem; color: var(--on-field); text-decoration: none; border-bottom: 2px solid transparent; }
+nav a:hover { color: var(--on-field); border-color: currentColor; }
+nav a[aria-current] { background: var(--on-field); color: var(--field); }
+.foot { margin-top: 6rem; background: var(--field); color: var(--on-field); font-size: 1rem; }
+.foot a { color: inherit; }
+.foot .wrap { display: grid; grid-template-columns: var(--margin) 1fr 1fr; gap: 1rem var(--gap); padding-block: 2rem 3rem; }
+.foot p { margin: 0; }
+
+/* Type */
+h1, h2, h3, h4 { line-height: 1.2; font-weight: 600; text-wrap: balance; margin: 2.25rem 0 .5rem; }
+h1 { font-size: clamp(2.25rem, 1.6rem + 2.8vw, 3.5rem); line-height: 1.05; font-weight: 500; letter-spacing: -.025em; margin: 0 0 2.5rem; }
+/* The page title continues the red header across the full width of the window. */
+main > h1 { margin-top: -1px; padding: 3.5rem 0 3.25rem; color: var(--on-field); border-image: linear-gradient(var(--field), var(--field)) fill 0 / 0 / 0 100vmax; }
+h2 { font-size: 1.375rem; }
+h3, h4 { font-size: 1.25rem; }
+p, ul, ol, dl, blockquote, figure, table { margin: 0 0 1.1rem; }
+ul, ol { padding-left: 1.25rem; }
+blockquote { margin-bottom: 2rem; }
+.lede { max-width: 50rem; margin-bottom: 3rem; font-size: 1.25rem; line-height: 1.5; }
+.section-title { font-size: 2rem; font-weight: 500; letter-spacing: -.015em; margin: 5rem 0 1.5rem; color: var(--accent); }
+
+/* The two columns */
+.split { display: flow-root; border-top: 2px solid var(--rule); padding: 1.5rem 0 2.5rem calc(var(--margin) + var(--gap)); }
+.split > * { max-width: var(--measure); }
+.split > h2:first-child, .split > .margin {
+  float: left; width: var(--margin); margin: 0 0 0 calc((var(--margin) + var(--gap)) * -1);
+  position: sticky; top: 1.5rem; font-size: 1.25rem; line-height: 1.3; color: var(--accent);
+}
+.split > :nth-child(2), .split > :nth-child(2) > :first-child, .split > :nth-child(2) > :first-child > :first-child { margin-top: 0; }
+.split > :last-child { margin-bottom: 0; }
+
+/* Photos */
+.photo { margin: 2rem 0; }
+.photo img { display: block; max-width: 100%; height: auto; }
+.photo figcaption, .photo .caption { display: block; margin-top: .5rem; font-size: 1rem; color: var(--ink-quiet); }
+
+/* Home */
+.welcome { font-size: clamp(2.5rem, 1.3rem + 5vw, 5rem); max-width: 15em; line-height: 1; letter-spacing: -.035em; }
+.next { font-size: 1.25rem; margin: 0 0 2.5rem; }
+.next span { color: var(--ink-quiet); }
+.next a { margin-inline: .75rem; }
+.photo.wide { margin: 0 0 3.5rem; }
+.photo.wide a { text-decoration: none; }
+.photo.wide img { width: 100%; aspect-ratio: 5 / 2; object-fit: cover; object-position: 50% 58%; }
+.photo.wide a:hover .caption { color: var(--accent-strong); text-decoration: underline; }
+.directory { border-top: 2px solid var(--rule); padding-top: 1.5rem; }
+.directory h2 { font-size: 1.25rem; margin: 0 0 1.25rem; }
+.directory ul { list-style: none; padding: 0; margin: 0; }
+.directory li { font-size: clamp(1.375rem, 1rem + 1.6vw, 2.125rem); line-height: 1.2; letter-spacing: -.015em; font-weight: 500; padding: .2em 0; text-wrap: balance; }
+.directory li a { text-decoration: none; }
+.directory li a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+
+/* Chapter */
+.people { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2rem; }
+
+/* Groups */
+.group { display: grid; grid-template-columns: 1fr auto; gap: .25rem 1.5rem; align-items: baseline; margin-bottom: 2.25rem; }
+.group h4 { margin: 0; }
+.group .edit { font-size: 1rem; }
+.group .about { grid-column: 1 / -1; overflow-wrap: anywhere; }
+.group .about > :last-child { margin-bottom: 0; }
+
+/* News and events */
+.event { margin-bottom: 2.5rem; }
+.event:last-of-type { margin-bottom: 0; }
+.event dl { display: grid; grid-template-columns: auto 1fr; gap: 0 1.25rem; }
+.event dt { color: var(--ink-quiet); }
+.event dd { margin: 0; }
+.stories { list-style: none; padding: 0; }
+.stories li { margin-bottom: 2rem; }
+.stories h4 { margin: 0 0 .25rem; }
+.stories p { margin: 0; color: var(--ink-quiet); }
+.item { border: 0; padding-top: 4.5rem; }
+.item h1 { font-size: clamp(2rem, 1.6rem + 1.8vw, 2.75rem); margin-bottom: 2rem; }
+.item .margin { font-weight: 400; }
+table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.4; margin-top: 1.5rem; }
+th, td { text-align: left; vertical-align: top; padding: .6rem 1.5rem .6rem 0; border-top: 1px solid var(--rule-quiet); width: 50%; }
+th { border: 0; font-weight: 600; }
+
+@media (max-width: 52rem) {
+  .wrap { padding: 0 1.125rem; }
+  .masthead .wrap { gap: .75rem; }
+  h1 { margin: 0 0 1.5rem; }
+  main > h1 { margin-top: -1px; padding: 2rem 0 2.25rem; }
+  .lede { font-size: 1.125rem; }
+  .split { padding: 1.25rem 0 2rem; }
+  .split > h2:first-child, .split > .margin { float: none; width: auto; margin: 0 0 1rem; position: static; font-size: 1.375rem; }
+  .item { padding-top: 2.5rem; }
+  .item > .margin { font-size: 1.125rem; }
+  .photo.wide img { aspect-ratio: 4 / 3; }
+  .next span, .next a { display: block; margin: 0; }
+  nav ul { gap: .25rem .25rem; font-size: 1rem; }
+  .foot { margin-top: 4rem; }
+  .foot .wrap { grid-template-columns: 1fr; }
+}
+@media (max-width: 34rem) {
+  .people { grid-template-columns: 1fr; }
+  table { font-size: .9375rem; }
+  th, td { padding-right: .75rem; hyphens: auto; }
+}
+
+/* Swiss flags
+   They are decoration, so they are added here and not in the text. The part after
+   the slash is an empty description: screen readers skip the flag. Browsers that do
+   not know this syntax use the line before it. Letter-spacing must stay 0, because
+   other values split the flag into its two letters. */
+.wordmark::before, nav a::before, .notice p::before,
+main h1::before, main h2::before, main h3::before, main h4:not(.about *)::before,
+.directory li a::before, .next a::before, .group .edit::before, .event dt::before, .event dd a::before,
+main a[href*="/issues/new"]::before, main a[href*="/new/"]::before, main a[href$=".pdf"]::before,
+.item li::before, figcaption::before, .caption::before, .foot .own a::before {
+  content: "🇨🇭\a0"; content: "🇨🇭\a0" / "";
+  letter-spacing: 0; font-style: normal; font-weight: 400;
+}
+.welcome::after { content: "\a0🇨🇭"; content: "\a0🇨🇭" / ""; letter-spacing: 0; }
+.directory h2::before { content: none; }
+.directory h2 a::before { content: "🇨🇭\a0"; content: "🇨🇭\a0" / ""; font-weight: 400; }
+.item ul { list-style: none; }
+.item li::before { display: inline-block; width: 1.6em; margin-left: -1.6em; }
+.directory li { padding-left: 1.35em; }
+.directory li a::before { display: inline-block; width: 1.35em; margin-left: -1.35em; }
+.flag { letter-spacing: 0; }
+
+/* On red, a white edge keeps the flag visible as a flag. */
+.masthead ::before, main > h1::before, main > h1::after, .foot .own a::before, .foot .flag, .garland span {
+  display: inline-block;
+  filter: drop-shadow(1px 0 var(--on-field)) drop-shadow(-1px 0 var(--on-field)) drop-shadow(0 1px var(--on-field)) drop-shadow(0 -1px var(--on-field));
+}
+/* One flag for each of the 26 cantons */
+.foot .garland { display: grid; grid-template-columns: repeat(26, 1fr); gap: .25rem 0; justify-items: center; font-size: 1.5rem; padding-block: 1.5rem 0; }
+.lost { font-size: clamp(5rem, 24vw, 14rem); line-height: 1; margin: 0; }
+@media (max-width: 52rem) { .foot .garland { grid-template-columns: repeat(13, 1fr); font-size: 1.25rem; } }
